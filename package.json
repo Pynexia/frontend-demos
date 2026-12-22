@@ -2,6 +2,9 @@
   "name": "frontend-demos",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev -p 8080",
     "build": "next build",

@@ -113,6 +113,28 @@ npm start
 
 Set `APP_ORIGIN` to the public HTTPS origin and serve the app behind TLS so the `Secure` cookie flag is applied.
 
+## Deploy on Vercel
+
+Import `Pynexia/frontend-demos` as a Next.js project. The repository includes `vercel.json` with `npm ci` and `npm run build`.
+
+Add these Environment Variables for Production, Preview and Development as needed:
+
+| Variable | Production example |
+| --- | --- |
+| `TODO_API_URL` | `https://todo-api.example.com` |
+| `AUTH_API_URL` | `https://auth-api.example.com` |
+| `CRUD_API_URL` | `https://crud-api.example.com` |
+| `APP_ORIGIN` | `https://your-project.vercel.app` |
+| `COOKIE_SECURE` | `true` |
+
+Notes:
+
+- The backend URLs must be public HTTPS URLs reachable from Vercel. `localhost` only works for local development.
+- Do not set `NEXT_PUBLIC_` variables for backend URLs; the browser never talks to the backends directly.
+- Preview deployments are supported because the proxy accepts the current Vercel request origin in addition to `APP_ORIGIN`.
+- Cookies are automatically `Secure` on Vercel and remain `HttpOnly` and `SameSite=Strict`.
+- The backend auth cookie is not read by the browser. The Next.js proxy reads the HttpOnly cookies and attaches `Authorization` and `X-CSRF-Token` server-side.
+
 ## Demo routes
 
 | Route | Backend | Features |
