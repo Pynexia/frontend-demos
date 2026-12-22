@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/lib/authContext';
 import { useToast } from '@/components/ToastProvider';
@@ -35,9 +36,14 @@ export default function Navbar() {
     <header className="site-header">
       <div className="site-header-inner">
         <Link href="/" className="brand" aria-label="Pynexia Labs home">
-          <span className="brand-mark" aria-hidden="true">
-            P
-          </span>
+          <Image
+            src="/logo.png"
+            alt="Pynexia Labs logo"
+            width={40}
+            height={40}
+            className="brand-logo"
+            priority
+          />
           <span>
             <strong>Pynexia Labs</strong>
             <small>Frontend demos</small>
